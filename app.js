@@ -16,8 +16,10 @@
   ];
   function applyWeeklyTheme(){
     const now=new Date();
-    const todayUTC=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
-    const mondayUTC=todayUTC-((new Date(todayUTC).getUTCDay()+6)%7)*86400000;
+    const localDate=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const monday=new Date(localDate);
+    monday.setDate(localDate.getDate()-((localDate.getDay()+6)%7));
+    const mondayUTC=Date.UTC(monday.getFullYear(),monday.getMonth(),monday.getDate());
     const anchorMonday=Date.UTC(2025,0,6);
     const week=Math.floor((mondayUTC-anchorMonday)/604800000);
     const index=((week%WEEKLY_THEMES.length)+WEEKLY_THEMES.length)%WEEKLY_THEMES.length;
