@@ -81,3 +81,102 @@
 .activity-token{padding:13px;background:#f7faf5;border:1px solid #dfe9de;border-radius:12px;margin-top:12px}
 .activity-token .field{font-size:11px}
 @media(max-width:550px){.activity-dash-card{padding:16px}.activity-dash-main{grid-template-columns:1fr;gap:12px}.activity-dash-active strong{font-size:40px}.activity-dash-metrics strong{font-size:20px}.activity-settings .activity-connection{align-items:flex-start;flex-direction:column}.activity-settings .activity-connection-actions{justify-content:flex-start}}
+
+
+/* KNOWN Daily rotates its visual palette weekly. The current palette is set on <html>. */
+:root{
+  --w-page:#f6f5f0;--w-ink:#1a3130;--w-muted:#788681;--w-surface:#fff;--w-surface-soft:#f7faf5;
+  --w-border:#d6ded7;--w-accent:#507b68;--w-strong:#1b4441;--w-strong-hover:#2d5e50;
+  --w-soft:#eef4ec;--w-pale:#edf3e9;--w-hero:#193a3b;--w-on-hero:#fff;
+  --w-hero-label:#c9d9be;--w-hero-muted:#d0e0d5;--w-highlight:#bbd1ae;--w-focus:#88b69c;
+  --w-shadow:#1b3d3312
+}
+:root[data-weekly-theme="coastal"]{
+  --w-page:#f0f7f8;--w-ink:#203640;--w-muted:#6d838a;--w-surface:#fff;--w-surface-soft:#f4f9fa;
+  --w-border:#d3e2e5;--w-accent:#397986;--w-strong:#22535d;--w-strong-hover:#2d6a77;
+  --w-soft:#e5f1f3;--w-pale:#e0eff1;--w-hero:#1e4d57;--w-on-hero:#fff;
+  --w-hero-label:#bde2e4;--w-hero-muted:#cee5e7;--w-highlight:#9ed3d2;--w-focus:#70aeb6;
+  --w-shadow:#214f5a14
+}
+:root[data-weekly-theme="terracotta"]{
+  --w-page:#fbf4ef;--w-ink:#3f302b;--w-muted:#85756e;--w-surface:#fff;--w-surface-soft:#fcf7f3;
+  --w-border:#e8d7ce;--w-accent:#a75c45;--w-strong:#674034;--w-strong-hover:#86513e;
+  --w-soft:#f7e9e1;--w-pale:#f4e4da;--w-hero:#663f35;--w-on-hero:#fff;
+  --w-hero-label:#f1c8ae;--w-hero-muted:#f2ded3;--w-highlight:#e6ad88;--w-focus:#c88465;
+  --w-shadow:#663f3514
+}
+:root[data-weekly-theme="golden-hour"]{
+  --w-page:#faf7ec;--w-ink:#3a351f;--w-muted:#827a5c;--w-surface:#fff;--w-surface-soft:#fcf9f0;
+  --w-border:#e7dfc3;--w-accent:#8b7427;--w-strong:#645217;--w-strong-hover:#806b25;
+  --w-soft:#f4efd9;--w-pale:#f2edda;--w-hero:#51451a;--w-on-hero:#fff;
+  --w-hero-label:#e6dca7;--w-hero-muted:#eee8cc;--w-highlight:#d9c77a;--w-focus:#b69b50;
+  --w-shadow:#51451a14
+}
+:root[data-weekly-theme="lavender"]{
+  --w-page:#f7f4fa;--w-ink:#373046;--w-muted:#7a7187;--w-surface:#fff;--w-surface-soft:#faf8fc;
+  --w-border:#dfd8e8;--w-accent:#79639c;--w-strong:#55466e;--w-strong-hover:#6c5888;
+  --w-soft:#f0eaf6;--w-pale:#eee8f4;--w-hero:#4d3f64;--w-on-hero:#fff;
+  --w-hero-label:#d9c8ec;--w-hero-muted:#e7dff1;--w-highlight:#c8b4df;--w-focus:#a790c3;
+  --w-shadow:#4d3f6414
+}
+:root[data-weekly-theme="berry"]{
+  --w-page:#fbf2f5;--w-ink:#412e38;--w-muted:#87717d;--w-surface:#fff;--w-surface-soft:#fcf7f9;
+  --w-border:#ead6df;--w-accent:#9a5675;--w-strong:#663c50;--w-strong-hover:#82506a;
+  --w-soft:#f7e6ee;--w-pale:#f3e2ea;--w-hero:#63394e;--w-on-hero:#fff;
+  --w-hero-label:#efc7d9;--w-hero-muted:#f2dfe8;--w-highlight:#df9fbc;--w-focus:#c77c9d;
+  --w-shadow:#63394e14
+}
+:root[data-weekly-theme="slate"]{
+  --w-page:#f1f5f7;--w-ink:#273640;--w-muted:#73828a;--w-surface:#fff;--w-surface-soft:#f7fafb;
+  --w-border:#d9e1e6;--w-accent:#52758a;--w-strong:#344d5c;--w-strong-hover:#466779;
+  --w-soft:#e7eef2;--w-pale:#e5edf1;--w-hero:#304957;--w-on-hero:#fff;
+  --w-hero-label:#c5dce7;--w-hero-muted:#dde8ed;--w-highlight:#a5c5d5;--w-focus:#7fa8bc;
+  --w-shadow:#30495714
+}
+:root[data-weekly-theme="sage"]{
+  --w-page:#f4f7ee;--w-ink:#2f392b;--w-muted:#788472;--w-surface:#fff;--w-surface-soft:#f8faf4;
+  --w-border:#dfe6d6;--w-accent:#6e8e5e;--w-strong:#435d3a;--w-strong-hover:#59774e;
+  --w-soft:#ecf3e3;--w-pale:#e8f0de;--w-hero:#354d34;--w-on-hero:#fff;
+  --w-hero-label:#cedebd;--w-hero-muted:#e0ead6;--w-highlight:#b9d19b;--w-focus:#8eae77;
+  --w-shadow:#354d3414
+}
+html{color:var(--w-ink);background:var(--w-page)}
+body{background:var(--w-page);color:var(--w-ink)}
+.mark{background:var(--w-strong);color:var(--w-on-hero)}
+.brand-small,.subtle,.note,.small-label,.habit-detail,.muted-list,.step,.sync-status{color:var(--w-muted)}
+.headline,.section-title,.auth-heading{color:var(--w-ink)}
+.eyebrow,.text-button,.back,.inline-button,.history-icons{color:var(--w-accent)}
+.card,.panel,.activity-dash-card{border-color:var(--w-border)}
+.pill,.iconbutton,.field,.history-row{border-color:var(--w-border);background:var(--w-surface);color:var(--w-ink)}
+.tabs{background:var(--w-soft)}
+.tab{color:var(--w-muted)}
+.tab.current{background:var(--w-surface);color:var(--w-ink);box-shadow:0 2px 9px var(--w-shadow)}
+.overview{background:var(--w-hero);color:var(--w-on-hero)}
+.overview .eyebrow{color:var(--w-hero-label)}
+.overview .subtle{color:var(--w-hero-muted)}
+.overview .progress-fill{background:var(--w-highlight)}
+.quote p,.reading-ref,.stat-number{color:var(--w-strong)}
+.habit-main:hover,.habit.completed,.settings-habit{background:var(--w-surface-soft)}
+.habit-icon{background:var(--w-pale);color:var(--w-accent)}
+.check.done{background:var(--w-accent);border-color:var(--w-accent)}
+.photo-slot{border-color:var(--w-border);background:var(--w-surface-soft)}
+.photo-preview,.photo-cell{background:var(--w-pale);color:var(--w-accent)}
+.photo-copy strong,.habit-title{color:var(--w-ink)}
+.editor{border-color:var(--w-border);background:var(--w-surface-soft);color:var(--w-ink)}
+.editor:focus,.field:focus{border-color:var(--w-focus);box-shadow:0 0 0 3px var(--w-shadow)}
+.primary{background:var(--w-strong);border-color:var(--w-strong);color:var(--w-on-hero)}
+.primary:hover{background:var(--w-strong-hover)}
+.secondary,.badge-small{background:var(--w-soft);border-color:var(--w-border);color:var(--w-strong)}
+.danger{border-color:#eccdcc;color:#a54842;background:#fff7f5}
+.stat,.reading-card,.auth-panel,.activity-instructions{background:var(--w-soft)}
+.stat-number,.reading-ref{color:var(--w-strong)}
+.mini-track{background:var(--w-soft)}
+.mini-track>span,.activity-dash-progress span{background:var(--w-accent)}
+.auth-panel{border-color:var(--w-border)}
+.toast{background:var(--w-hero);box-shadow:0 10px 36px var(--w-shadow)}
+.activity-dash-active strong,.activity-dash-metrics strong{color:var(--w-strong)}
+.activity-dash-progress{background:var(--w-soft)}
+.activity-dash-workout strong{color:var(--w-strong)}
+.activity-connection-status.is-connected{color:var(--w-accent)}
+.formation-home-button{border-color:var(--w-border);background:var(--w-soft);color:var(--w-strong)}
+.formation-tabs .formation-selected{background:var(--w-strong);border-color:var(--w-strong);color:var(--w-on-hero)}
