@@ -180,3 +180,23 @@ body{background:var(--w-page);color:var(--w-ink)}
 .activity-connection-status.is-connected{color:var(--w-accent)}
 .formation-home-button{border-color:var(--w-border);background:var(--w-soft);color:var(--w-strong)}
 .formation-tabs .formation-selected{background:var(--w-strong);border-color:var(--w-strong);color:var(--w-on-hero)}
+
+
+/* Scripture memorization and recitation */
+.memory-add{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin:22px 0 8px}
+.memory-add .primary{grid-column:1/-1}
+.memory-list{display:grid;gap:12px;margin-top:18px}
+.memory-item{padding:17px;border:1px solid #e3eae2;border-radius:15px;background:#fbfdfa}
+.memory-item h3{font:21px/1.3 Georgia,serif;color:#29483e;margin:0 0 5px}
+.memory-item .note{margin:4px 0}
+.memory-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.memory-progress{margin:13px 0;border-top:1px solid #e5ece5;padding-top:11px;color:#61766a;font-size:12px}
+.memory-progress summary,.memory-item details summary{cursor:pointer;font-weight:700;padding:5px 0}
+.memory-progress-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:#718178}
+.memory-progress-row strong{color:#38584a}
+.memory-quiz{margin:20px 0}
+.memory-mask{display:grid;place-items:center;min-height:100px;margin:16px 0;border-radius:14px;background:#f4f7f1;color:#70927d;font-size:22px;letter-spacing:.3em}
+.memory-result{margin-top:18px;padding:18px;border-radius:14px;background:#f7faf5}
+.memory-score{font:54px/1 Georgia,serif;color:#315d49;margin-bottom:8px}
+.memory-transcript,.memory-verse{font:16px/1.8 Georgia,serif;color:#31483e;white-space:pre-wrap}
+@media(max-width:550px){.memory-add{grid-template-columns:1fr}.memory-add .primary{grid-column:auto}.memory-progress-row{font-size:11px}}
