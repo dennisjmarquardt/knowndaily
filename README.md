@@ -89,3 +89,11 @@ Open `http://localhost:8000`. Modern browsers support browser storage in localho
 **KNOWN Daily** · **KNOWN Formation Labs** · **Pay Attention**.
 
 Built as a small, independent KNOWN Formation Labs product. This first version is not coupled to Organizational Behavior Lab's database or frontend.
+
+## Scripture memorization and voice quizzes
+
+KNOWN Daily includes an optional **Scripture memorization** habit. Add a verse or passage from an English translation enabled for your API.Bible account, quiz yourself on the full passage or a randomly selected verse, and review per-verse accuracy and attempts. A score of 80% or higher completes the daily habit.
+
+Memorization requires a signed-in KNOWN Daily account and an English translation licensed in API.Bible. The app fetches Scripture from API.Bible at each practice session and records references and practice progress in the user's private `daily_profiles.settings`; it does not save fetched Bible text. API.Bible usage and view tracking still apply.
+
+Voice transcription runs through an authenticated Vercel function. In **Vercel → Project → Settings → Environment Variables**, add `OPENAI_API_KEY` for Production (and Preview if you want voice quizzes on previews), then redeploy. Create the key in the [OpenAI API keys page](https://platform.openai.com/api-keys). Keep it server-side; never add it to `config.js` or browser code. Audio is sent to OpenAI for transcription and is not stored by KNOWN Daily. OpenAI API usage may incur charges.

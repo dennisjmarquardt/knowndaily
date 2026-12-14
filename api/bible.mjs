@@ -26,7 +26,11 @@ export async function GET(request) {
       const bibleId=u.searchParams.get('bibleId')||'', chapterId=u.searchParams.get('chapterId')||'';
       if(!/^[a-zA-Z0-9-]{8,80}$/.test(bibleId) || !/^[1-3]?[A-Z]{2,3}\.[1-9][0-9]{0,2}$/.test(chapterId))return json({error:'Invalid Bible or chapter selection.'},400);
       path=`/v1/bibles/${encodeURIComponent(bibleId)}/chapters/${encodeURIComponent(chapterId)}?content-type=text&include-verse-numbers=true&include-titles=true`;
-    }else return json({error:'Unsupported request.'},400);
+    } else if(mode==='passage') {
+      const bibleId=u.searchParams.get('bibleId')||'',passageId=u.searchParams.get('passageId')||'',m=passageId.match(/^([1-3]?[A-Z]{2,3})\.(\d{1,3})\.(\d{1,3})-\1\.(\d{1,3})\.(\d{1,3})$/);
+      if(!/^[a-zA-Z0-9-]{8,80}$/.test(bibleId)||!m||Number(m[2])<1||Number(m[3])<1||Number(m[4])<Number(m[2])||Number(m[4])-Number(m[2])>3||Number(m[5])<1||Number(m[3])>999||Number(m[5])>999)return json({error:'Invalid Bible or passage selection.'},400);
+      path=`/v1/bibles/${encodeURIComponent(bibleId)}/passages/${encodeURIComponent(passageId)}?content-type=html&include-verse-spans=true`;
+    } else return json({error:'Unsupported request.'},400);
     const upstream=await fetch(`https://rest.api.bible${path}`,{headers:{'api-key':key,'Accept':'application/json'},signal:AbortSignal.timeout(9000)});
     let data;
     try {data=await upstream.json();}catch{return json({error:'Unexpected response from API.Bible.'},502);}
